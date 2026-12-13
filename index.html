@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alatau Coffee — Локальная кофейня</title>
+  <meta name="description" content="Alatau Coffee — уютная локальная кофейня со спешелти-зерном, авторскими напитками и свежей выпечкой.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90">
+
+  <!-- 1. Фиксированная шапка -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top coffee-navbar">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+          <span class="brand-icon" aria-hidden="true">
+            <i class="bi bi-cup-hot-fill"></i>
+          </span>
+          <span class="brand-text">Alatau Coffee</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Открыть навигацию">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="#hero">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#menu">Меню</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#calculator">Калькулятор</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacts">Контакты</a>
+            </li>
+          </ul>
+          <div class="d-flex">
+            <button type="button" class="btn btn-coffee-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">
+              <i class="bi bi-telephone me-2"></i>Заказать звонок
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Главный экран (Hero-блок) -->
+    <section id="hero" class="hero-section d-flex align-items-center">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="hero-badge d-inline-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-geo-alt-fill"></i>
+              Спешелти кофейня у подножия Алатау
+            </span>
+            <h1 class="hero-title mb-4">
+              Тёплый вкус каждого утра в <span class="text-accent">Alatau Coffee</span>
+            </h1>
+            <p class="hero-subtitle mb-4">
+              Мы обжариваем отборную арабику небольшими партиями, взбиваем шелковистую молочную пену и печём домашние десерты, чтобы ваш день начинался спокойно и вкусно.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#menu" class="btn btn-coffee-primary btn-lg">
+                Перейти к меню <i class="bi bi-arrow-down-short ms-1"></i>
+              </a>
+              <a href="#calculator" class="btn btn-coffee-outline btn-lg">
+                Собрать напиток
+              </a>
+            </div>
+            <div class="row g-3 mt-4 pt-2 hero-stats">
+              <div class="col-4 col-sm-auto me-sm-4">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Арабика</div>
+              </div>
+              <div class="col-4 col-sm-auto me-sm-4">
+                <div class="stat-value">08:00</div>
+                <div class="stat-label">Открытие</div>
+              </div>
+              <div class="col-4 col-sm-auto">
+                <div class="stat-value">4.9 ★</div>
+                <div class="stat-label">Оценка гостей</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual-card">
+              <div class="hero-photo-wrap">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Latte_at_firefly_coffee_house.jpg/960px-Latte_at_firefly_coffee_house.jpg" alt="Фирменный латте «Алатау»" class="hero-photo">
+              </div>
+              <div class="hero-card-caption text-center mt-3">
+                <p class="mb-1 fw-semibold">Фирменный латте «Алатау»</p>
+                <span class="text-muted small">Сливочный вкус с нотами горного мёда и кедрового ореха</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Интерактивная карта -->
+        <div class="map-card mt-4 overflow-hidden reveal">
+          <iframe
+            title="Карта проезда Alatau Coffee"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=76.946%2C43.243%2C76.968%2C43.256&amp;layer=mapnik&amp;marker=43.2496%2C76.9570"
+            class="coffee-map-frame"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- О кофейне / Преимущества -->
+    <section id="about" class="section-padding section-warm-bg">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Почему мы</span>
+          <h2 class="section-title mt-2">Уют и качество в каждой детали</h2>
+          <p class="section-subtitle mx-auto">
+            Мы создали место, куда приятно зайти за утренним эспрессо, поработать с ноутбуком или встретиться с друзьями.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="feature-card p-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-fire"></i></div>
+              <h3 class="h5 mb-2">Свежая обжарка</h3>
+              <p class="text-muted small mb-0">Отборная 100% арабика из Эфиопии, Колумбии и Бразилии обжаривается каждую неделю.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="feature-card p-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-droplet-half"></i></div>
+              <h3 class="h5 mb-2">Любое молоко</h3>
+              <p class="text-muted small mb-0">Классическое фермерское, безлактозное, овсяное, миндальное и кокосовое без компромиссов во вкусе.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="feature-card p-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-brightness-high"></i></div>
+              <h3 class="h5 mb-2">Своя пекарня</h3>
+              <p class="text-muted small mb-0">Хрустящие круассаны, чизкейки и домашний медовик выпекаются каждое утро к 08:00.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="feature-card p-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-wifi"></i></div>
+              <h3 class="h5 mb-2">Комфорт и Wi-Fi</h3>
+              <p class="text-muted small mb-0">Быстрый интернет, розетки у каждого столика и спокойная фоновая музыка.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Каталог напитков и десертов -->
+    <section id="menu" class="section-padding">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Наше меню</span>
+          <h2 class="section-title mt-2">Напитки и десерты</h2>
+          <p class="section-subtitle mx-auto">
+            Классический и авторский кофе на свежем зерне, а также нежная выпечка собственного приготовления.
+          </p>
+        </div>
+
+        <!-- Фильтры категорий -->
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5" role="group" aria-label="Фильтр категорий меню">
+          <button type="button" class="btn filter-btn active" data-filter="all">Все</button>
+          <button type="button" class="btn filter-btn" data-filter="coffee">Кофе</button>
+          <button type="button" class="btn filter-btn" data-filter="dessert">Десерты</button>
+        </div>
+
+        <!-- Сетка карточек (рендерится и фильтруется через JS) -->
+        <div id="menuGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. Интерактивный калькулятор заказа -->
+    <section id="calculator" class="section-padding section-warm-bg">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Конструктор вкуса</span>
+          <h2 class="section-title mt-2">Калькулятор заказа</h2>
+          <p class="section-subtitle mx-auto">
+            Соберите напиток и добавьте к нему свежий десерт — итоговая стоимость обновится мгновенно.
+          </p>
+        </div>
+
+        <div class="row justify-content-center mb-4 reveal">
+          <div class="col-lg-10">
+            <div class="combo-banner p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+              <div class="d-flex align-items-start align-items-md-center gap-3">
+                <span class="combo-badge-icon flex-shrink-0"><i class="bi bi-sun-fill"></i></span>
+                <div>
+                  <span class="badge rounded-pill text-bg-warning bg-opacity-25 text-dark mb-1">Акция до 11:00 · −15%</span>
+                  <h3 class="h5 mb-1">Утреннее комбо: Капучино M + Миндальный круассан</h3>
+                  <p class="text-muted small mb-0">Идеальный завтрак за 2 380 ₸ вместо 2 800 ₸ — примените в один клик.</p>
+                </div>
+              </div>
+              <button type="button" id="applyComboBtn" class="btn btn-coffee-primary flex-shrink-0">
+                Выбрать комбо
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-center reveal">
+          <div class="col-lg-10">
+            <div class="calculator-card p-4 p-md-5">
+              <div class="row g-4 align-items-start">
+                <div class="col-md-7">
+                  <form id="orderCalculatorForm" class="vstack gap-4">
+                    <!-- Выбор напитка и количества -->
+                    <div>
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="calcDrink" class="form-label fw-semibold mb-0">1. Выберите напиток</label>
+                        <div class="qty-control" aria-label="Количество напитков">
+                          <button type="button" class="btn qty-btn" data-target="calcDrinkQty" data-step="-1" aria-label="Уменьшить количество кофе">−</button>
+                          <input type="number" id="calcDrinkQty" class="qty-input" value="1" min="0" max="20" aria-label="Количество кофе">
+                          <button type="button" class="btn qty-btn" data-target="calcDrinkQty" data-step="1" aria-label="Увеличить количество кофе">+</button>
+                        </div>
+                      </div>
+                      <select id="calcDrink" class="form-select coffee-input">
+                        <option value="0" data-name="Без напитка">Без напитка (0 ₸)</option>
+                        <option value="900" data-name="Эспрессо">Эспрессо — 900 ₸</option>
+                        <option value="1000" data-name="Американо">Американо — 1 000 ₸</option>
+                        <option value="1300" data-name="Капучино" selected>Капучино — 1 300 ₸</option>
+                        <option value="1400" data-name="Латте «Алатау»">Латте «Алатау» — 1 400 ₸</option>
+                        <option value="1600" data-name="Раф Ванильный">Раф Ванильный — 1 600 ₸</option>
+                        <option value="1350" data-name="Флэт Уайт">Флэт Уайт — 1 350 ₸</option>
+                      </select>
+                    </div>
+
+                    <!-- Выбор объема -->
+                    <div id="coffeeOptionsGroup">
+                      <span class="form-label d-block fw-semibold mb-2">2. Выберите объем</span>
+                      <div class="row g-2" role="radiogroup" aria-label="Объем напитка">
+                        <div class="col-4">
+                          <input type="radio" class="btn-check" name="calcSize" id="sizeS" value="0" data-label="S (250 мл)">
+                          <label class="btn size-option-btn w-100" for="sizeS">
+                            <span class="d-block fw-bold">S</span>
+                            <small class="text-muted">250 мл · +0 ₸</small>
+                          </label>
+                        </div>
+                        <div class="col-4">
+                          <input type="radio" class="btn-check" name="calcSize" id="sizeM" value="300" data-label="M (350 мл)" checked>
+                          <label class="btn size-option-btn w-100" for="sizeM">
+                            <span class="d-block fw-bold">M</span>
+                            <small class="text-muted">350 мл · +300 ₸</small>
+                          </label>
+                        </div>
+                        <div class="col-4">
+                          <input type="radio" class="btn-check" name="calcSize" id="sizeL" value="500" data-label="L (450 мл)">
+                          <label class="btn size-option-btn w-100" for="sizeL">
+                            <span class="d-block fw-bold">L</span>
+                            <small class="text-muted">450 мл · +500 ₸</small>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Выбор сиропа -->
+                    <div>
+                      <label for="calcSyrup" class="form-label fw-semibold">3. Добавьте сироп</label>
+                      <select id="calcSyrup" class="form-select coffee-input">
+                        <option value="0" data-name="Без сиропа" selected>Без сиропа (+0 ₸)</option>
+                        <option value="250" data-name="Ваниль">Ваниль (+250 ₸)</option>
+                        <option value="250" data-name="Солёная карамель">Солёная карамель (+250 ₸)</option>
+                        <option value="250" data-name="Лесной орех">Лесной орех (+250 ₸)</option>
+                        <option value="300" data-name="Горная лаванда">Горная лаванда (+300 ₸)</option>
+                      </select>
+                    </div>
+
+                    <!-- Выбор десерта и количества -->
+                    <div class="pt-2 border-top">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="calcDessert" class="form-label fw-semibold mb-0">4. Добавьте десерт</label>
+                        <div class="qty-control" aria-label="Количество десертов">
+                          <button type="button" class="btn qty-btn" data-target="calcDessertQty" data-step="-1" aria-label="Уменьшить количество десерта">−</button>
+                          <input type="number" id="calcDessertQty" class="qty-input" value="1" min="0" max="20" aria-label="Количество десерта">
+                          <button type="button" class="btn qty-btn" data-target="calcDessertQty" data-step="1" aria-label="Увеличить количество десерта">+</button>
+                        </div>
+                      </div>
+                      <select id="calcDessert" class="form-select coffee-input">
+                        <option value="0" data-name="Без десерта" selected>Без десерта (0 ₸)</option>
+                        <option value="1200" data-name="Миндальный круассан">Миндальный круассан — 1 200 ₸</option>
+                        <option value="1750" data-name="Чизкейк Сан-Себастьян">Чизкейк Сан-Себастьян — 1 750 ₸</option>
+                        <option value="1450" data-name="Медовик домашний">Медовик домашний — 1 450 ₸</option>
+                      </select>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Итог калькулятора -->
+                <div class="col-md-5">
+                  <div class="calc-summary-box p-4">
+                    <div class="d-flex align-items-center gap-2 mb-3 text-accent">
+                      <i class="bi bi-receipt fs-5"></i>
+                      <span class="fw-semibold">Ваш заказ</span>
+                    </div>
+                    <ul class="list-unstyled vstack gap-2 mb-3 small">
+                      <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Напиток:</span>
+                        <span id="summaryDrink" class="fw-semibold text-end">Капучино × 1</span>
+                      </li>
+                      <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Объем:</span>
+                        <span id="summarySize" class="fw-semibold text-end">M (350 мл)</span>
+                      </li>
+                      <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Сироп:</span>
+                        <span id="summarySyrup" class="fw-semibold text-end">Без сиропа</span>
+                      </li>
+                      <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Кофе (подытог):</span>
+                        <span id="summaryCoffeeSubtotal" class="fw-semibold text-end">1 600 ₸</span>
+                      </li>
+                      <li class="border-top my-1"></li>
+                      <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Десерт:</span>
+                        <span id="summaryDessert" class="fw-semibold text-end">Без десерта</span>
+                      </li>
+                      <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">Десерты (подытог):</span>
+                        <span id="summaryDessertSubtotal" class="fw-semibold text-end">0 ₸</span>
+                      </li>
+                    </ul>
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="calcCombo">
+                      <label class="form-check-label small" for="calcCombo">Утреннее комбо −15% (до 11:00)</label>
+                    </div>
+                    <hr class="my-3">
+                    <div class="d-flex justify-content-between align-items-baseline mb-3">
+                      <span class="fw-semibold">Итого:</span>
+                      <span id="calcTotal" class="calc-total-price">1 600 ₸</span>
+                    </div>
+                    <button type="button" class="btn btn-coffee-primary w-100" data-bs-toggle="modal" data-bs-target="#callbackModal">
+                      Оформить по телефону
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Интерактивная карта -->
+        <div class="map-card mt-4 overflow-hidden reveal">
+          <iframe
+            title="Карта проезда Alatau Coffee"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=76.946%2C43.243%2C76.968%2C43.256&amp;layer=mapnik&amp;marker=43.2496%2C76.9570"
+            class="coffee-map-frame"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Атмосферная галерея -->
+    <section id="gallery" class="section-padding">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Атмосфера</span>
+          <h2 class="section-title mt-2">Жизнь в Alatau Coffee</h2>
+          <p class="section-subtitle mx-auto">
+            Загляните к нам за стойку: от свежесмолотых зёрен до тёплых круассанов прямо из печи.
+          </p>
+        </div>
+
+        <div class="row g-3 g-md-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <figure class="gallery-item m-0">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2019_02_Awesome_Coffee_Shop_in_Korat.jpg/960px-2019_02_Awesome_Coffee_Shop_in_Korat.jpg" alt="Уютный интерьер кофейни" class="gallery-img" loading="lazy">
+              <figcaption class="gallery-caption">Уютный зал и мягкий свет</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <figure class="gallery-item m-0">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Barista_Portland.jpg" alt="Бариста готовит эспрессо" class="gallery-img" loading="lazy">
+              <figcaption class="gallery-caption">Точная экстракция от бариста</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <figure class="gallery-item m-0">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png/960px-Coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png" alt="Свежеобжаренные кофейные зёрна" class="gallery-img" loading="lazy">
+              <figcaption class="gallery-caption">Зерно свежей обжарки</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <figure class="gallery-item m-0">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Le_Croissant_French_Bakery_-_November_2023_-_Sarah_Stierch_01.jpg/960px-Le_Croissant_French_Bakery_-_November_2023_-_Sarah_Stierch_01.jpg" alt="Свежие круассаны на витрине" class="gallery-img" loading="lazy">
+              <figcaption class="gallery-caption">Утренняя выпечка из печи</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы гостей -->
+    <section id="reviews" class="section-padding section-warm-bg">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Отзывы гостей</span>
+          <h2 class="section-title mt-2">Что о нас говорят</h2>
+          <p class="section-subtitle mx-auto">
+            Средняя оценка 4.9 ★ на основе отзывов постоянных гостей.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <article class="review-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="review-stars mb-2" aria-label="Оценка 5 из 5">★★★★★</div>
+                <p class="mb-4">«Лучший латте «Алатау» в городе — чувствуется настоящий горный мёд и очень шелковистая пенка. Захожу сюда почти каждое утро перед работой».</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top small">
+                <span class="fw-semibold">Алина К.</span>
+                <span class="text-muted">Латте «Алатау»</span>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4 reveal">
+            <article class="review-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="review-stars mb-2" aria-label="Оценка 5 из 5">★★★★★</div>
+                <p class="mb-4">«Очень уютно и тихо для работы с ноутбуком. Миндальный круассан всегда тёплый и хрустящий, а чизкейк Сан-Себастьян просто тает».</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top small">
+                <span class="fw-semibold">Данияр М.</span>
+                <span class="text-muted">Флэт Уайт + Круассан</span>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4 reveal">
+            <article class="review-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="review-stars mb-2" aria-label="Оценка 5 из 5">★★★★★</div>
+                <p class="mb-4">«Нравится, что можно выбрать овсяное молоко и заранее прикинуть сумму заказа на сайте. Бариста всегда приветливые и подсказывают по зерну».</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top small">
+                <span class="fw-semibold">Мадина С.</span>
+                <span class="text-muted">Капучино + Медовик</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Часто задаваемые вопросы -->
+    <section id="faq" class="section-padding">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Частые вопросы</span>
+          <h2 class="section-title mt-2">Полезно знать перед визитом</h2>
+        </div>
+
+        <div class="row justify-content-center reveal">
+          <div class="col-lg-8">
+            <div class="accordion coffee-accordion" id="coffeeFaq">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                    Есть ли у вас растительное или безлактозное молоко?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#coffeeFaq">
+                  <div class="accordion-body text-muted">
+                    Да, любой кофейный напиток мы можем приготовить на овсяном, миндальном, кокосовом или безлактозном молоке. Просто сообщите об этом бариста при заказе.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    Можно ли приходить в кофейню с питомцами?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#coffeeFaq">
+                  <div class="accordion-body text-muted">
+                    Мы dog-friendly кофейня! Будем рады вам и вашим четвероногим друзьям — на входе всегда есть свежая вода для питомцев.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    Как работает предзаказ кофе с собой?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#coffeeFaq">
+                  <div class="accordion-body text-muted">
+                    Соберите напиток и десерт в калькуляторе, нажмите «Оформить по телефону» и укажите удобное время — заказ будет ждать вас на стойке без очереди.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    Подходит ли зал для работы с ноутбуком?
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#coffeeFaq">
+                  <div class="accordion-body text-muted">
+                    Да, у большинства столиков есть розетки и стабильный Wi-Fi, а спокойная фоновая музыка не мешает созвонам и концентрации.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Блок контактов и форма обратной связи -->
+    <section id="contacts" class="section-padding section-warm-bg">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Всегда на связи</span>
+          <h2 class="section-title mt-2">Контакты и график работы</h2>
+          <p class="section-subtitle mx-auto">
+            Заходите на чашку свежего кофе или напишите нам — мы с радостью ответим на любые вопросы.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="contact-info-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h4 mb-4">Alatau Coffee</h3>
+                <ul class="list-unstyled vstack gap-3 mb-4">
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-geo-alt-fill text-accent fs-5"></i>
+                    <div>
+                      <div class="fw-semibold">Адрес</div>
+                      <div class="text-muted">г. Алматы, пр. Достык, 42</div>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-telephone-fill text-accent fs-5"></i>
+                    <div>
+                      <div class="fw-semibold">Телефон</div>
+                      <a href="tel:+77273554210" class="text-decoration-none text-muted">+7 (727) 355-42-10</a>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-envelope-fill text-accent fs-5"></i>
+                    <div>
+                      <div class="fw-semibold">Email</div>
+                      <a href="mailto:hello@alatau.coffee" class="text-decoration-none text-muted">hello@alatau.coffee</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="schedule-box p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 fw-semibold mb-2">
+                  <i class="bi bi-clock-fill text-accent"></i>
+                  <span>График работы</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Пн – Пт</span>
+                  <span class="fw-medium">08:00 – 22:00</span>
+                </div>
+                <div class="d-flex justify-content-between small">
+                  <span class="text-muted">Сб – Вс</span>
+                  <span class="fw-medium">09:00 – 23:00</span>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 mt-4">
+                <span class="small text-muted me-1">Мы в соцсетях:</span>
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://t.me" target="_blank" rel="noopener" class="social-pill" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+                <a href="https://wa.me/77273554210" target="_blank" rel="noopener" class="social-pill" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="contact-form-card p-4 p-md-5 h-100">
+              <h3 class="h4 mb-4">Напишите нам</h3>
+
+              <div id="contactSuccess" class="alert alert-success d-none align-items-center gap-2" role="alert">
+                <i class="bi bi-check-circle-fill fs-5"></i>
+                <div>
+                  <strong>Сообщение отправлено!</strong> Мы свяжемся с вами в ближайшее время.
+                </div>
+              </div>
+
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label fw-medium">Ваше имя</label>
+                    <input type="text" class="form-control coffee-input" id="contactName" placeholder="Айдана" required minlength="2">
+                    <div class="invalid-feedback">Пожалуйста, введите имя (минимум 2 символа).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label fw-medium">Email</label>
+                    <input type="email" class="form-control coffee-input" id="contactEmail" placeholder="name@example.com" required>
+                    <div class="invalid-feedback">Введите корректный адрес электронной почты.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label fw-medium">Сообщение</label>
+                    <textarea class="form-control coffee-input" id="contactMessage" rows="4" placeholder="Ваш вопрос, отзыв или пожелание..." required minlength="10"></textarea>
+                    <div class="invalid-feedback">Напишите сообщение длиной не менее 10 символов.</div>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-coffee-primary px-4 py-2">
+                      Отправить сообщение <i class="bi bi-send ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Интерактивная карта -->
+        <div class="map-card mt-4 overflow-hidden reveal">
+          <iframe
+            title="Карта проезда Alatau Coffee"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=76.946%2C43.243%2C76.968%2C43.256&amp;layer=mapnik&amp;marker=43.2496%2C76.9570"
+            class="coffee-map-frame"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="coffee-footer py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-cup-hot-fill"></i>
+        <span class="fw-semibold">Alatau Coffee</span>
+      </div>
+      <div class="small opacity-75 text-center">
+        © 2026 Alatau Coffee. Свежая обжарка каждый день.
+      </div>
+      <div class="d-flex gap-2">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://t.me" target="_blank" rel="noopener" class="footer-social-link" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+        <a href="https://wa.me/77273554210" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: Заказать звонок -->
+  <div class="modal fade" id="callbackModal" tabindex="-1" aria-labelledby="callbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content coffee-modal">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="callbackModalLabel">Заказать звонок</h5>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body pt-2">
+          <p class="text-muted small mb-4">Оставьте номер телефона — бариста перезвонит в течение 10 минут и поможет с заказом.</p>
+
+          <div id="callbackSuccess" class="alert alert-success d-none align-items-center gap-2" role="alert">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Заявка принята! Скоро перезвоним.</span>
+          </div>
+
+          <form id="callbackForm" novalidate>
+            <div class="mb-3">
+              <label for="callbackName" class="form-label fw-medium">Имя</label>
+              <input type="text" class="form-control coffee-input" id="callbackName" placeholder="Тимур" required minlength="2">
+              <div class="invalid-feedback">Введите ваше имя (от 2 символов).</div>
+            </div>
+            <div class="mb-3">
+              <label for="callbackPhone" class="form-label fw-medium">Телефон</label>
+              <input type="tel" class="form-control coffee-input" id="callbackPhone" placeholder="+7 (700) 123-45-67" required pattern="^[\d\s\+\-\(\)]{7,20}$">
+              <div class="invalid-feedback">Укажите корректный номер телефона.</div>
+            </div>
+            <div class="mb-4">
+              <label for="callbackComment" class="form-label fw-medium">Комментарий (необязательно)</label>
+              <input type="text" class="form-control coffee-input" id="callbackComment" placeholder="Например: предзаказ капучино к 10:00">
+            </div>
+            <button type="submit" class="btn btn-coffee-primary w-100 py-2">Жду звонка</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
